@@ -41,6 +41,9 @@ public class CardsDetails {
     @Column(name = "roll_qty")
     private String rollQty;
 
+    @Column(name = "roll_weight")
+    private String rollWeight;
+
     @Column(name = "total_roll_qty")
     private Integer totalRollQty;
 
@@ -113,6 +116,14 @@ public class CardsDetails {
 
     public void setRollQty(String rollQty) {
         this.rollQty = rollQty;
+    }
+
+    public String getRollQty() {
+        return rollWeight;
+    }
+
+    public void setRollQty(String rollQty) {
+        this.rollWeight = rollQWeight;
     }
 
     public Integer getTotalRollQty() {
