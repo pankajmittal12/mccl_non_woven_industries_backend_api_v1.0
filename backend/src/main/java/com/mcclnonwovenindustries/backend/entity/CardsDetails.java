@@ -39,7 +39,7 @@ public class CardsDetails {
     private BigDecimal rmtr;
 
     @Column(name = "roll_qty")
-    private Integer rollQty;
+    private String rollQty;
 
     @Column(name = "total_roll_qty")
     private Integer totalRollQty;
@@ -107,11 +107,11 @@ public class CardsDetails {
         this.rmtr = rmtr;
     }
 
-    public Integer getRollQty() {
+    public String getRollQty() {
         return rollQty;
     }
 
-    public void setRollQty(Integer rollQty) {
+    public void setRollQty(String rollQty) {
         this.rollQty = rollQty;
     }
 
