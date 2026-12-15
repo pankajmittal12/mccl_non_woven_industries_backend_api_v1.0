@@ -118,13 +118,13 @@ public class CardsDetails {
         this.rollQty = rollQty;
     }
 
-    public String getRollWeight() {
-        return rollWeight;
-    }
+   public String getRollWeight() {
+    return rollWeight;
+}
 
-    public void setRollWeight(String rollWeight) {
-        this.rollWeight = rollQWeight;
-    }
+public void setRollWeight(String rollWeight) {
+    this.rollWeight = rollWeight;
+}
 
     public Integer getTotalRollQty() {
         return totalRollQty;
