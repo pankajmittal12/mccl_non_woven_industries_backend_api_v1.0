@@ -40,4 +40,25 @@ public class CardDetailsService {
     public long countProduction() {
         return cardDetailsRepository.count();
     }
+
+    public Optional<CardsDetails> updateProduction(
+        Long id, CardsDetails updatedDetails) {
+
+    return repository.findById(id).map(existing -> {
+
+        existing.setProductionDate(updatedDetails.getProductionDate());
+        existing.setShift(updatedDetails.getShift());
+        existing.setMachineNo(updatedDetails.getMachineNo());
+        existing.setProduct(updatedDetails.getProduct());
+        existing.setShade(updatedDetails.getShade());
+        existing.setGsm(updatedDetails.getGsm());
+        existing.setWidth(updatedDetails.getWidth());
+        existing.setRmtr(updatedDetails.getRmtr());
+        existing.setRollQty(updatedDetails.getRollQty());
+        existing.setRollWeight(updatedDetails.getRollWeight());
+        existing.setTotalRollQty(updatedDetails.getTotalRollQty());
+
+        return repository.save(existing);
+    });
+    } 
 }
