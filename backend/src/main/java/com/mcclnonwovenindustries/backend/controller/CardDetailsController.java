@@ -44,11 +44,12 @@ public class CardDetailsController {
     }
 
     // Get production record by ID
-    @GetMapping("/{id}")
-    public ResponseEntity<CardsDetails> getProductionById(
-            @PathVariable Long id) {
+    @PutMapping("/{id}")
+    public ResponseEntity<CardsDetails> updateProduction(
+            @PathVariable Long id,
+            @RequestBody CardsDetails cardDetails) {
 
-        return cardDetailsService.getProductionById(id)
+        return cardDetailsService.updateProduction(id, cardDetails)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
