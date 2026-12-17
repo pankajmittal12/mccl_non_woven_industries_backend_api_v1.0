@@ -44,7 +44,7 @@ public class CardDetailsService {
     public Optional<CardsDetails> updateProduction(
         Long id, CardsDetails updatedDetails) {
 
-    return repository.findById(id).map(existing -> {
+    return cardDetailsRepository.findById(id).map(existing -> {
 
         existing.setProductionDate(updatedDetails.getProductionDate());
         existing.setShift(updatedDetails.getShift());
@@ -58,7 +58,7 @@ public class CardDetailsService {
         existing.setRollWeight(updatedDetails.getRollWeight());
         existing.setTotalRollQty(updatedDetails.getTotalRollQty());
 
-        return repository.save(existing);
+        return cardDetailsRepository.save(existing);
     });
     } 
 }
