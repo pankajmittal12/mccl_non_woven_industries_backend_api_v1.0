@@ -31,6 +31,23 @@ public class StenterDetailsService {
         return repository.findById(id);
     }
 
+    public Optional<StenterDetails> updateStenterDetails(
+        Long id,
+        StenterDetails updatedDetails) {
+
+    return repository.findById(id).map(existing -> {
+
+        // Yahan apne StenterDetails entity ke fields update karo.
+
+        existing.setProductionDate(updatedDetails.getProductionDate());
+        existing.setShift(updatedDetails.getShift());
+
+        // Baaki entity fields bhi isi tarah set karna.
+
+        return repository.save(existing);
+    });
+}
+
     // Delete Stenter Details
     public void deleteStenterDetails(Long id) {
         repository.deleteById(id);
