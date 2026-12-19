@@ -41,6 +41,15 @@ public class StenterDetailsService {
 
         existing.setProductionDate(updatedDetails.getProductionDate());
         existing.setShift(updatedDetails.getShift());
+        existing.setProductionDate(updatedDetails.getProductionDate());
+existing.setShift(updatedDetails.getShift());
+existing.setMachineNo(updatedDetails.getMachineNo());
+existing.setProduct(updatedDetails.getProduct());
+existing.setShadeDNo(updatedDetails.getShadeDNo());
+existing.setWidth(updatedDetails.getWidth());
+existing.setRollQty(updatedDetails.getRollQty());
+existing.setRmtr(updatedDetails.getRmtr());
+existing.setTotalRmtr(updatedDetails.getTotalRmtr());
 
         // Baaki entity fields bhi isi tarah set karna.
 
