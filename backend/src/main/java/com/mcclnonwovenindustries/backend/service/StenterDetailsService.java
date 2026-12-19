@@ -37,21 +37,52 @@ public class StenterDetailsService {
 
     return repository.findById(id).map(existing -> {
 
-        // Yahan apne StenterDetails entity ke fields update karo.
+        existing.setProductionDate(updatedDetails.getProductionDate());
+        existing.setShift(updatedDetails.getShift());
+        existing.setMachineNo(updatedDetails.getMachineNo());
+        existing.setProduct(updatedDetails.getProduct());
+        existing.setShadeDNo(updatedDetails.getShadeDNo());
+        existing.setWidth(updatedDetails.getWidth());
+        existing.setRollQty(updatedDetails.getRollQty());
+        existing.setRmtr(updatedDetails.getRmtr());
+        existing.setTotalRmtr(updatedDetails.getTotalRmtr());
+
+        return repository.save(existing);
+    });
+}public Optional<StenterDetails> updateStenterDetails(
+        Long id,
+        StenterDetails updatedDetails) {
+
+    return repository.findById(id).map(existing -> {
 
         existing.setProductionDate(updatedDetails.getProductionDate());
         existing.setShift(updatedDetails.getShift());
-        existing.setProductionDate(updatedDetails.getProductionDate());
-existing.setShift(updatedDetails.getShift());
-existing.setMachineNo(updatedDetails.getMachineNo());
-existing.setProduct(updatedDetails.getProduct());
-existing.setShadeDNo(updatedDetails.getShadeDNo());
-existing.setWidth(updatedDetails.getWidth());
-existing.setRollQty(updatedDetails.getRollQty());
-existing.setRmtr(updatedDetails.getRmtr());
-existing.setTotalRmtr(updatedDetails.getTotalRmtr());
+        existing.setMachineNo(updatedDetails.getMachineNo());
+        existing.setProduct(updatedDetails.getProduct());
+        existing.setShadeDNo(updatedDetails.getShadeDNo());
+        existing.setWidth(updatedDetails.getWidth());
+        existing.setRollQty(updatedDetails.getRollQty());
+        existing.setRmtr(updatedDetails.getRmtr());
+        existing.setTotalRmtr(updatedDetails.getTotalRmtr());
 
-        // Baaki entity fields bhi isi tarah set karna.
+        return repository.save(existing);
+    });
+}
+    public Optional<StenterDetails> updateStenterDetails(
+        Long id,
+        StenterDetails updatedDetails) {
+
+    return repository.findById(id).map(existing -> {
+
+        existing.setProductionDate(updatedDetails.getProductionDate());
+        existing.setShift(updatedDetails.getShift());
+        existing.setMachineNo(updatedDetails.getMachineNo());
+        existing.setProduct(updatedDetails.getProduct());
+        existing.setShadeDNo(updatedDetails.getShadeDNo());
+        existing.setWidth(updatedDetails.getWidth());
+        existing.setRollQty(updatedDetails.getRollQty());
+        existing.setRmtr(updatedDetails.getRmtr());
+        existing.setTotalRmtr(updatedDetails.getTotalRmtr());
 
         return repository.save(existing);
     });
