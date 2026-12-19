@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -48,6 +49,20 @@ public class DPrintController {
         Optional<DPrint> dPrint = dPrintService.getDPrintById(id);
 
         return dPrint.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    // Update D.Print production data
+    @PutMapping("/{id}")
+    public ResponseEntity<DPrint> updateDPrint(
+            @PathVariable Long id,
+            @RequestBody DPrint dPrint) {
+
+        Optional<DPrint> updatedDPrint =
+                dPrintService.updateDPrint(id, dPrint);
+
+        return updatedDPrint
+                .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
