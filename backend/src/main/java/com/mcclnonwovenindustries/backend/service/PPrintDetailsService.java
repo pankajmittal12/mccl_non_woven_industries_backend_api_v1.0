@@ -37,8 +37,16 @@ public class PPrintDetailsService {
 
     return repository.findById(id).map(existing -> {
 
-        // Yahan apne entity ke fields update karna
+        existing.setProductionDate(updatedDetails.getProductionDate());
         existing.setShift(updatedDetails.getShift());
+        existing.setMsNo(updatedDetails.getMsNo());
+        existing.setProduct(updatedDetails.getProduct());
+        existing.setDNo(updatedDetails.getDNo());
+        existing.setGsm(updatedDetails.getGsm());
+        existing.setWidth(updatedDetails.getWidth());
+        existing.setRmtr(updatedDetails.getRmtr());
+        existing.setRollQty(updatedDetails.getRollQty());
+        existing.setTotalRollQty(updatedDetails.getTotalRollQty());
 
         return repository.save(existing);
     });
