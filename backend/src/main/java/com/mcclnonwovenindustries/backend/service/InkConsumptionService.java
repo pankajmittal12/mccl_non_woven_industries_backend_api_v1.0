@@ -32,6 +32,20 @@ public class InkConsumptionService {
         return inkConsumptionRepository.findById(id);
     }
 
+    // Update Ink Consumption
+public Optional<InkConsumption> updateInkConsumption(
+        Long id,
+        InkConsumption updatedData) {
+
+    return inkConsumptionRepository.findById(id)
+            .map(existing -> {
+
+                // Yahan entity ke fields update honge
+
+                return inkConsumptionRepository.save(existing);
+            });
+}
+
     // Delete Ink Consumption
     public void deleteInkConsumption(Long id) {
         inkConsumptionRepository.deleteById(id);
