@@ -31,6 +31,26 @@ public class DPrintService {
         return dPrintRepository.findById(id);
     }
 
+     // Update D.Print production data
+    public Optional<DPrint> updateDPrint(Long id, DPrint updatedData) {
+
+        return dPrintRepository.findById(id).map(existing -> {
+
+            existing.setProductionDate(updatedData.getProductionDate());
+            existing.setShift(updatedData.getShift());
+            existing.setMsNo(updatedData.getMsNo());
+            existing.setProduct(updatedData.getProduct());
+            existing.setDNo(updatedData.getDNo());
+            existing.setGsm(updatedData.getGsm());
+            existing.setWidth(updatedData.getWidth());
+            existing.setRmtr(updatedData.getRmtr());
+            existing.setRollQty(updatedData.getRollQty());
+            existing.setTotalRollQty(updatedData.getTotalRollQty());
+
+            return dPrintRepository.save(existing);
+        });
+    }
+
     // Delete D.Print record
     public void deleteDPrint(Long id) {
         dPrintRepository.deleteById(id);
