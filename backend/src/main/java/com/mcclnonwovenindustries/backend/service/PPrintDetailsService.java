@@ -31,6 +31,19 @@ public class PPrintDetailsService {
         return repository.findById(id);
     }
 
+    public Optional<PPrintDetails> updatePPrintDetails(
+        Long id,
+        PPrintDetails updatedDetails) {
+
+    return repository.findById(id).map(existing -> {
+
+        // Yahan apne entity ke fields update karna
+        existing.setShift(updatedDetails.getShift());
+
+        return repository.save(existing);
+    });
+}
+
     // Delete PPrint Details
     public void deletePPrintDetails(Long id) {
         repository.deleteById(id);
