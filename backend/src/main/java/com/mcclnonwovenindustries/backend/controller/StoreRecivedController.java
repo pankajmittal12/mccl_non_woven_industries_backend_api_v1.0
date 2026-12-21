@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/store-recived")
+@CrossOrigin(origins = "*")
 public class StoreRecivedController {
 
     private final StoreRecivedService service;
@@ -20,8 +21,8 @@ public class StoreRecivedController {
 
     // Save
     @PostMapping
-    public ResponseEntity<StoreRecivedService> saveStoreRecived(
-            @RequestBody StoreRecivedService storeRecived) {
+    public ResponseEntity<StoreRecived> saveStoreRecived(
+            @RequestBody StoreRecived storeRecived) {
 
         return ResponseEntity.ok(
                 service.saveStoreRecived(storeRecived)
@@ -30,7 +31,7 @@ public class StoreRecivedController {
 
     // Get All
     @GetMapping
-    public ResponseEntity<List<StoreRecivedService>> getAllStoreRecived() {
+    public ResponseEntity<List<StoreRecived>> getAllStoreRecived() {
 
         return ResponseEntity.ok(
                 service.getAllStoreRecived()
@@ -39,7 +40,7 @@ public class StoreRecivedController {
 
     // Get By ID
     @GetMapping("/{id}")
-    public ResponseEntity<StoreRecivedService> getStoreRecivedById(
+    public ResponseEntity<StoreRecived> getStoreRecivedById(
             @PathVariable Long id) {
 
         return service.getStoreRecivedById(id)
@@ -49,7 +50,7 @@ public class StoreRecivedController {
 
     // Update
     @PutMapping("/{id}")
-    public ResponseEntity<StoreRecivedService> updateStoreRecived(
+    public ResponseEntity<StoreRecived> updateStoreRecived(
             @PathVariable Long id,
             @RequestBody StoreRecived updatedDetails) {
 
