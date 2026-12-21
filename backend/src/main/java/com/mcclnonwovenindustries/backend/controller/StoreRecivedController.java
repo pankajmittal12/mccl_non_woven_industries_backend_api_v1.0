@@ -1,7 +1,7 @@
 package com.mcclnonwovenindustries.backend.controller;
 
 import com.mcclnonwovenindustries.backend.entity.StoreRecived;
-import com.mcclnonwovenindustries.backend.service.StoreRecivedService;
+import com.mcclnonwovenindustries.backend.service.StoreRecievedService;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
