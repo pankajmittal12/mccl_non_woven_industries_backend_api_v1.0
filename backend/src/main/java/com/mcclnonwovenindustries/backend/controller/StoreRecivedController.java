@@ -1,7 +1,7 @@
 package com.mcclnonwovenindustries.backend.controller;
 
 import com.mcclnonwovenindustries.backend.entity.StoreRecived;
-import com.mcclnonwovenindustries.backend.service.StoreRecievedService;
+import com.mcclnonwovenindustries.backend.service.StoreRecivedService;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,16 +12,16 @@ import java.util.List;
 @RequestMapping("/api/store-recived")
 public class StoreRecivedController {
 
-    private final StoreRecievedService service;
+    private final StoreRecivedService service;
 
-    public StoreRecivedController(StoreRecievedService service) {
+    public StoreRecivedController(StoreRecivedService service) {
         this.service = service;
     }
 
     // Save
     @PostMapping
-    public ResponseEntity<StoreRecievedService> saveStoreRecived(
-            @RequestBody StoreRecievedService storeRecived) {
+    public ResponseEntity<StoreRecivedService> saveStoreRecived(
+            @RequestBody StoreRecivedService storeRecived) {
 
         return ResponseEntity.ok(
                 service.saveStoreRecived(storeRecived)
@@ -30,7 +30,7 @@ public class StoreRecivedController {
 
     // Get All
     @GetMapping
-    public ResponseEntity<List<StoreRecievedService>> getAllStoreRecived() {
+    public ResponseEntity<List<StoreRecivedService>> getAllStoreRecived() {
 
         return ResponseEntity.ok(
                 service.getAllStoreRecived()
@@ -39,7 +39,7 @@ public class StoreRecivedController {
 
     // Get By ID
     @GetMapping("/{id}")
-    public ResponseEntity<StoreRecievedService> getStoreRecivedById(
+    public ResponseEntity<StoreRecivedService> getStoreRecivedById(
             @PathVariable Long id) {
 
         return service.getStoreRecivedById(id)
@@ -49,7 +49,7 @@ public class StoreRecivedController {
 
     // Update
     @PutMapping("/{id}")
-    public ResponseEntity<StoreRecievedService> updateStoreRecived(
+    public ResponseEntity<StoreRecivedService> updateStoreRecived(
             @PathVariable Long id,
             @RequestBody StoreRecived updatedDetails) {
 
