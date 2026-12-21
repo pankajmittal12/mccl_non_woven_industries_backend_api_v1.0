@@ -10,7 +10,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/store-recived")
-@CrossOrigin(origins = "*")
 public class StoreRecivedController {
 
     private final StoreRecivedService service;
