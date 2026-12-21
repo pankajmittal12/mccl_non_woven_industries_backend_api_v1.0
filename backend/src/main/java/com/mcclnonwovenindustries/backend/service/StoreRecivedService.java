@@ -11,9 +11,9 @@ import java.util.Optional;
 @Service
 public class StoreRecivedService {
 
-    private final StoreRecivedRepository repository;
+    private final StoreRecievedRepository repository;
 
-    public StoreRecivedService(StoreRecivedRepository repository) {
+    public StoreRecivedService(StoreRecievedRepository repository) {
         this.repository = repository;
     }
 
