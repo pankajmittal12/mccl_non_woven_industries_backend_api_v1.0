@@ -12,16 +12,16 @@ import java.util.List;
 @RequestMapping("/api/store-recived")
 public class StoreRecivedController {
 
-    private final StoreRecivedService service;
+    private final StoreRecievedService service;
 
-    public StoreRecivedController(StoreRecivedService service) {
+    public StoreRecivedController(StoreRecievedService service) {
         this.service = service;
     }
 
     // Save
     @PostMapping
-    public ResponseEntity<StoreRecived> saveStoreRecived(
-            @RequestBody StoreRecived storeRecived) {
+    public ResponseEntity<StoreRecievedService> saveStoreRecived(
+            @RequestBody StoreRecievedService storeRecived) {
 
         return ResponseEntity.ok(
                 service.saveStoreRecived(storeRecived)
@@ -30,7 +30,7 @@ public class StoreRecivedController {
 
     // Get All
     @GetMapping
-    public ResponseEntity<List<StoreRecived>> getAllStoreRecived() {
+    public ResponseEntity<List<StoreRecievedService>> getAllStoreRecived() {
 
         return ResponseEntity.ok(
                 service.getAllStoreRecived()
@@ -39,7 +39,7 @@ public class StoreRecivedController {
 
     // Get By ID
     @GetMapping("/{id}")
-    public ResponseEntity<StoreRecived> getStoreRecivedById(
+    public ResponseEntity<StoreRecievedService> getStoreRecivedById(
             @PathVariable Long id) {
 
         return service.getStoreRecivedById(id)
@@ -49,7 +49,7 @@ public class StoreRecivedController {
 
     // Update
     @PutMapping("/{id}")
-    public ResponseEntity<StoreRecived> updateStoreRecived(
+    public ResponseEntity<StoreRecievedService> updateStoreRecived(
             @PathVariable Long id,
             @RequestBody StoreRecived updatedDetails) {
 
