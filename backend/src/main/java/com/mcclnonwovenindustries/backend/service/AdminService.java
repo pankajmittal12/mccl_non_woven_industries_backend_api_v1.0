@@ -24,6 +24,10 @@ public class AdminService {
     // Create Admin
     public Admin saveAdmin(Admin admin) {
 
+    if (repository.existsByEmail(admin.getEmail())) {
+        throw new RuntimeException("Email already registered");
+    }
+
     admin.setPassword(passwordEncoder.encode(admin.getPassword()));
 
     return repository.save(admin);
