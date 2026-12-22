@@ -50,6 +50,13 @@ public class AdminService {
         });
     }
 
+    // Admin Login
+public Optional<Admin> login(String email, String password) {
+
+    return repository.findByEmail(email)
+            .filter(admin -> admin.getPassword().equals(password));
+}
+
     // Delete Admin
     public boolean deleteAdmin(Long id) {
 
