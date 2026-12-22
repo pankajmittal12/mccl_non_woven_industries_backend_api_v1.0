@@ -7,6 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/admins")
@@ -21,61 +24,119 @@ public class AdminController {
 
     // Create Admin
     @PostMapping
-    public ResponseEntity<Admin> saveAdmin(@RequestBody Admin admin) {
-        return ResponseEntity.ok(service.saveAdmin(admin));
+    public ResponseEntity<?> saveAdmin(@RequestBody Admin admin) {
+
+        try {
+            Admin savedAdmin = service.saveAdmin(admin);
+
+            return ResponseEntity.ok(
+                    new AdminLoginResponse(
+                            savedAdmin.getId(),
+                            savedAdmin.getName(),
+                            savedAdmin.getEmail(),
+                            savedAdmin.getRole()
+                    )
+            );
+
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
     // Get All Admins
     @GetMapping
-    public ResponseEntity<List<Admin>> getAllAdmins() {
-        return ResponseEntity.ok(service.getAllAdmins());
+    public ResponseEntity<List<AdminLoginResponse>> getAllAdmins() {
+
+        List<AdminLoginResponse> admins = service.getAllAdmins()
+                .stream()
+                .map(admin -> new AdminLoginResponse(
+                        admin.getId(),
+                        admin.getName(),
+                        admin.getEmail(),
+                        admin.getRole()
+                ))
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(admins);
     }
 
     // Get Admin By ID
     @GetMapping("/{id}")
-    public ResponseEntity<Admin> getAdminById(@PathVariable Long id) {
+    public ResponseEntity<AdminLoginResponse> getAdminById(
+            @PathVariable Long id) {
 
         return service.getAdminById(id)
-                .map(ResponseEntity::ok)
+                .map(admin -> ResponseEntity.ok(
+                        new AdminLoginResponse(
+                                admin.getId(),
+                                admin.getName(),
+                                admin.getEmail(),
+                                admin.getRole()
+                        )
+                ))
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     // Get Admin By Email
     @GetMapping("/email/{email}")
-    public ResponseEntity<Admin> getAdminByEmail(
+    public ResponseEntity<AdminLoginResponse> getAdminByEmail(
             @PathVariable String email) {
 
         return service.getAdminByEmail(email)
-                .map(ResponseEntity::ok)
+                .map(admin -> ResponseEntity.ok(
+                        new AdminLoginResponse(
+                                admin.getId(),
+                                admin.getName(),
+                                admin.getEmail(),
+                                admin.getRole()
+                        )
+                ))
                 .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    // Admin Login
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+
+        Optional<Admin> adminOptional = service.login(
+                request.getEmail(),
+                request.getPassword()
+        );
+
+        if (adminOptional.isEmpty()) {
+            return ResponseEntity.status(401)
+                    .body("Invalid email or password");
+        }
+
+        Admin admin = adminOptional.get();
+
+        return ResponseEntity.ok(
+                new AdminLoginResponse(
+                        admin.getId(),
+                        admin.getName(),
+                        admin.getEmail(),
+                        admin.getRole()
+                )
+        );
     }
 
     // Update Admin
     @PutMapping("/{id}")
-    public ResponseEntity<Admin> updateAdmin(
+    public ResponseEntity<?> updateAdmin(
             @PathVariable Long id,
             @RequestBody Admin updatedAdmin) {
 
         return service.updateAdmin(id, updatedAdmin)
-                .map(ResponseEntity::ok)
+                .map(admin -> ResponseEntity.ok(
+                        new AdminLoginResponse(
+                                admin.getId(),
+                                admin.getName(),
+                                admin.getEmail(),
+                                admin.getRole()
+                        )
+                ))
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
-
-   @PostMapping("/login")
-public ResponseEntity<?> login(@RequestBody LoginRequest request) {
-
-    return service.login(request.getEmail(), request.getPassword())
-            .<ResponseEntity<?>>map(admin -> ResponseEntity.ok(
-                    new AdminLoginResponse(
-                            admin.getId(),
-                            admin.getName(),
-                            admin.getEmail(),
-                            admin.getRole()
-                    )
-            ))
-            .orElseGet(() -> ResponseEntity.status(401)
-                    .body("Invalid email or password"));
-}
 
     // Delete Admin
     @DeleteMapping("/{id}")
