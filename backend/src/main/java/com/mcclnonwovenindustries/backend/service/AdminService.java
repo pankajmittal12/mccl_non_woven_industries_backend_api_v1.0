@@ -1,6 +1,7 @@
 package com.mcclnonwovenindustries.backend.service;
 
 import com.mcclnonwovenindustries.backend.entity.Admin;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import com.mcclnonwovenindustries.backend.repository.AdminRepository;
 
 import org.springframework.stereotype.Service;
@@ -13,14 +14,20 @@ public class AdminService {
 
     private final AdminRepository repository;
 
+    private final BCryptPasswordEncoder passwordEncoder =
+        new BCryptPasswordEncoder();
+
     public AdminService(AdminRepository repository) {
         this.repository = repository;
     }
 
     // Create Admin
     public Admin saveAdmin(Admin admin) {
-        return repository.save(admin);
-    }
+
+    admin.setPassword(passwordEncoder.encode(admin.getPassword()));
+
+    return repository.save(admin);
+}
 
     // Get All Admins
     public List<Admin> getAllAdmins() {
@@ -38,25 +45,56 @@ public class AdminService {
     }
 
     // Update Admin
-    public Optional<Admin> updateAdmin(Long id, Admin updatedAdmin) {
+    // Update Admin
+public Optional<Admin> updateAdmin(Long id, Admin updatedAdmin) {
 
-        return repository.findById(id).map(existingAdmin -> {
+    return repository.findById(id).map(existingAdmin -> {
 
-            existingAdmin.setName(updatedAdmin.getName());
-            existingAdmin.setEmail(updatedAdmin.getEmail());
-            existingAdmin.setPassword(updatedAdmin.getPassword());
+        existingAdmin.setName(updatedAdmin.getName());
+        existingAdmin.setEmail(updatedAdmin.getEmail());
+        existingAdmin.setRole(updatedAdmin.getRole());
 
-            return repository.save(existingAdmin);
-        });
-    }
+        // Update password only when provided
+        if (updatedAdmin.getPassword() != null
+                && !updatedAdmin.getPassword().isBlank()) {
+
+            existingAdmin.setPassword(
+                    passwordEncoder.encode(updatedAdmin.getPassword())
+            );
+        }
+
+        return repository.save(existingAdmin);
+    });
+}
 
     // Admin Login
 public Optional<Admin> login(String email, String password) {
 
     return repository.findByEmail(email)
-            .filter(admin -> admin.getPassword().equals(password));
-}
+            .filter(admin -> {
 
+                String storedPassword = admin.getPassword();
+
+                // Existing BCrypt password
+                if (storedPassword.startsWith("$2")) {
+                    return passwordEncoder.matches(
+                            password, storedPassword);
+                }
+
+                // Legacy plain-text password migration
+                if (storedPassword.equals(password)) {
+
+                    admin.setPassword(
+                            passwordEncoder.encode(password));
+
+                    repository.save(admin);
+
+                    return true;
+                }
+
+                return false;
+            });
+}
     // Delete Admin
     public boolean deleteAdmin(Long id) {
 
