@@ -61,12 +61,18 @@ public class AdminController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    // Admin Login
-@PostMapping("/login")
+   @PostMapping("/login")
 public ResponseEntity<?> login(@RequestBody LoginRequest request) {
 
     return service.login(request.getEmail(), request.getPassword())
-            .<ResponseEntity<?>>map(ResponseEntity::ok)
+            .<ResponseEntity<?>>map(admin -> ResponseEntity.ok(
+                    new AdminLoginResponse(
+                            admin.getId(),
+                            admin.getName(),
+                            admin.getEmail(),
+                            admin.getRole()
+                    )
+            ))
             .orElseGet(() -> ResponseEntity.status(401)
                     .body("Invalid email or password"));
 }
