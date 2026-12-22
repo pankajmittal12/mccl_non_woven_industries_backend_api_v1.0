@@ -61,6 +61,16 @@ public class AdminController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
+    // Admin Login
+@PostMapping("/login")
+public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+
+    return service.login(request.getEmail(), request.getPassword())
+            .<ResponseEntity<?>>map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.status(401)
+                    .body("Invalid email or password"));
+}
+
     // Delete Admin
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAdmin(@PathVariable Long id) {
