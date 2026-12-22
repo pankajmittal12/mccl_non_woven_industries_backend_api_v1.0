@@ -33,26 +33,27 @@ public class TuftedDetailsService {
     }
 
      // Update Tufted Details
-    @Override
     public Optional<TuftedDetails> updateTuftedDetails(
             Long id, TuftedDetails details) {
 
-        return repository.findById(id).map(existingDetails -> {
+        return tuftedDetailsRepository.findById(id)
+                .map(existingDetails -> {
 
-            existingDetails.setDate(details.getDate());
-            existingDetails.setShift(details.getShift());
-            existingDetails.setMachineNo(details.getMachineNo());
-            existingDetails.setProduct(details.getProduct());
-            existingDetails.setShade(details.getShade());
-            existingDetails.setYGsm(details.getYGsm());
-            existingDetails.setWidth(details.getWidth());
-            existingDetails.setTMtr(details.getTMtr());
-            existingDetails.setTQty(details.getTQty());
-            existingDetails.setTotalTQty(details.getTotalTQty());
+                    existingDetails.setDate(details.getDate());
+                    existingDetails.setShift(details.getShift());
+                    existingDetails.setMachineNo(details.getMachineNo());
+                    existingDetails.setProduct(details.getProduct());
+                    existingDetails.setShade(details.getShade());
+                    existingDetails.setYGsm(details.getYGsm());
+                    existingDetails.setWidth(details.getWidth());
+                    existingDetails.setTMtr(details.getTMtr());
+                    existingDetails.setTQty(details.getTQty());
+                    existingDetails.setTotalTQty(details.getTotalTQty());
 
-            return repository.save(existingDetails);
-        });
+                    return tuftedDetailsRepository.save(existingDetails);
+                });
     }
+
 
 
     // Delete Tufted Details
