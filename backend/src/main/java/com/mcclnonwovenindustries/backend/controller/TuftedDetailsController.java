@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -57,6 +58,25 @@ public class TuftedDetailsController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    // Update Tufted Details
+@PutMapping("/{id}")
+public ResponseEntity<TuftedDetails> updateTuftedDetails(
+        @PathVariable Long id,
+        @RequestBody TuftedDetails details) {
+
+    return tuftedDetailsService.getTuftedDetailsById(id)
+            .map(existingDetails -> {
+
+                details.setId(id);
+
+                TuftedDetails updatedDetails =
+                        tuftedDetailsService.saveTuftedDetails(details);
+
+                return ResponseEntity.ok(updatedDetails);
+            })
+            .orElse(ResponseEntity.notFound().build());
+}
 
     // Delete Tufted Details
     @DeleteMapping("/{id}")
