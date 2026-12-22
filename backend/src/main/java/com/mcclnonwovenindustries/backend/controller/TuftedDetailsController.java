@@ -59,24 +59,18 @@ public class TuftedDetailsController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // Update Tufted Details
+    
+// Update Tufted Details
 @PutMapping("/{id}")
 public ResponseEntity<TuftedDetails> updateTuftedDetails(
         @PathVariable Long id,
         @RequestBody TuftedDetails details) {
 
-    return tuftedDetailsService.getTuftedDetailsById(id)
-            .map(existingDetails -> {
-
-                details.setId(id);
-
-                TuftedDetails updatedDetails =
-                        tuftedDetailsService.saveTuftedDetails(details);
-
-                return ResponseEntity.ok(updatedDetails);
-            })
+    return tuftedDetailsService.updateTuftedDetails(id, details)
+            .map(ResponseEntity::ok)
             .orElse(ResponseEntity.notFound().build());
 }
+
 
     // Delete Tufted Details
     @DeleteMapping("/{id}")
