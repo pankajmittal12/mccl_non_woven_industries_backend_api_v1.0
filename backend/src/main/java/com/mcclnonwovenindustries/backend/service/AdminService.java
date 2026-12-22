@@ -1,112 +1,152 @@
-package com.mcclnonwovenindustries.backend.service;
+
+package com.mcclnonwovenindustries.backend.controller;
 
 import com.mcclnonwovenindustries.backend.entity.Admin;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import com.mcclnonwovenindustries.backend.repository.AdminRepository;
+import com.mcclnonwovenindustries.backend.service.AdminService;
 
-import org.springframework.stereotype.Service;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
-@Service
-public class AdminService {
+@RestController
+@RequestMapping("/api/admins")
+@CrossOrigin(origins = "*")
+public class AdminController {
 
-    private final AdminRepository repository;
+    private final AdminService service;
 
-    private final BCryptPasswordEncoder passwordEncoder =
-        new BCryptPasswordEncoder();
-
-    public AdminService(AdminRepository repository) {
-        this.repository = repository;
+    public AdminController(AdminService service) {
+        this.service = service;
     }
 
     // Create Admin
-    public Admin saveAdmin(Admin admin) {
+    @PostMapping
+    public ResponseEntity<?> saveAdmin(@RequestBody Admin admin) {
+        try {
+            Admin savedAdmin = service.saveAdmin(admin);
 
-    if (repository.existsByEmail(admin.getEmail())) {
-        throw new RuntimeException("Email already registered");
+            return ResponseEntity.ok(
+                    Map.of(
+                            "id", savedAdmin.getId(),
+                            "name", savedAdmin.getName(),
+                            "email", savedAdmin.getEmail(),
+                            "role", savedAdmin.getRole()
+                    )
+            );
+
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
     }
 
-    admin.setPassword(passwordEncoder.encode(admin.getPassword()));
-
-    return repository.save(admin);
-}
-
     // Get All Admins
-    public List<Admin> getAllAdmins() {
-        return repository.findAll();
+    @GetMapping
+    public ResponseEntity<List<AdminLoginResponse>> getAllAdmins() {
+
+        List<AdminLoginResponse> admins = service.getAllAdmins()
+                .stream()
+                .map(admin -> new AdminLoginResponse(
+                        admin.getId(),
+                        admin.getName(),
+                        admin.getEmail(),
+                        admin.getRole()
+                ))
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(admins);
     }
 
     // Get Admin By ID
-    public Optional<Admin> getAdminById(Long id) {
-        return repository.findById(id);
+    @GetMapping("/{id}")
+    public ResponseEntity<AdminLoginResponse> getAdminById(
+            @PathVariable Long id) {
+
+        return service.getAdminById(id)
+                .map(admin -> ResponseEntity.ok(
+                        new AdminLoginResponse(
+                                admin.getId(),
+                                admin.getName(),
+                                admin.getEmail(),
+                                admin.getRole()
+                        )
+                ))
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     // Get Admin By Email
-    public Optional<Admin> getAdminByEmail(String email) {
-        return repository.findByEmail(email);
+    @GetMapping("/email/{email}")
+    public ResponseEntity<AdminLoginResponse> getAdminByEmail(
+            @PathVariable String email) {
+
+        return service.getAdminByEmail(email)
+                .map(admin -> ResponseEntity.ok(
+                        new AdminLoginResponse(
+                                admin.getId(),
+                                admin.getName(),
+                                admin.getEmail(),
+                                admin.getRole()
+                        )
+                ))
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    // Admin Login
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+
+        Optional<Admin> adminOptional = service.login(
+                request.getEmail(),
+                request.getPassword()
+        );
+
+        if (adminOptional.isEmpty()) {
+            return ResponseEntity.status(401)
+                    .body("Invalid email or password");
+        }
+
+        Admin admin = adminOptional.get();
+
+        return ResponseEntity.ok(
+                new AdminLoginResponse(
+                        admin.getId(),
+                        admin.getName(),
+                        admin.getEmail(),
+                        admin.getRole()
+                )
+        );
     }
 
     // Update Admin
-    // Update Admin
-public Optional<Admin> updateAdmin(Long id, Admin updatedAdmin) {
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateAdmin(
+            @PathVariable Long id,
+            @RequestBody Admin updatedAdmin) {
 
-    return repository.findById(id).map(existingAdmin -> {
+        return service.updateAdmin(id, updatedAdmin)
+                .map(admin -> ResponseEntity.ok(
+                        new AdminLoginResponse(
+                                admin.getId(),
+                                admin.getName(),
+                                admin.getEmail(),
+                                admin.getRole()
+                        )
+                ))
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
 
-        existingAdmin.setName(updatedAdmin.getName());
-        existingAdmin.setEmail(updatedAdmin.getEmail());
-        existingAdmin.setRole(updatedAdmin.getRole());
-
-        // Update password only when provided
-        if (updatedAdmin.getPassword() != null
-                && !updatedAdmin.getPassword().isBlank()) {
-
-            existingAdmin.setPassword(
-                    passwordEncoder.encode(updatedAdmin.getPassword())
-            );
-        }
-
-        return repository.save(existingAdmin);
-    });
-}
-
-    // Admin Login
-public Optional<Admin> login(String email, String password) {
-
-    return repository.findByEmail(email)
-            .filter(admin -> {
-
-                String storedPassword = admin.getPassword();
-
-                // Existing BCrypt password
-                if (storedPassword.startsWith("$2")) {
-                    return passwordEncoder.matches(
-                            password, storedPassword);
-                }
-
-                // Legacy plain-text password migration
-                if (storedPassword.equals(password)) {
-
-                    admin.setPassword(
-                            passwordEncoder.encode(password));
-
-                    repository.save(admin);
-
-                    return true;
-                }
-
-                return false;
-            });
-}
     // Delete Admin
-    public boolean deleteAdmin(Long id) {
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteAdmin(@PathVariable Long id) {
 
-        if (!repository.existsById(id)) {
-            return false;
+        if (service.deleteAdmin(id)) {
+            return ResponseEntity.noContent().build();
         }
 
-        repository.deleteById(id);
-        return true;
+        return ResponseEntity.notFound().build();
     }
 }
